@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; img-src 'self'">
+<meta name="referrer" content="no-referrer">
+<title>Gicowd / 2FA</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div class="ambient" aria-hidden="true"><div id="field"><div class="glow"></div></div></div>
+<header><a class="brand" href="./">gicowd<span> / </span>2fa</a><button id="lang" class="textbutton" type="button" aria-label="Switch language">EN</button></header>
+<main>
+<section class="panel" aria-label="TOTP">
+  <div class="key-section">
+    <label for="secret" data-ru="Секретный ключ" data-en="Secret key">Секретный ключ</label>
+    <div class="inputwrap"><input id="secret" type="password" placeholder="Base32" autocomplete="off" autocapitalize="off" spellcheck="false"><button id="toggle" type="button" class="textbutton">Показать</button><button id="clear" type="button" class="clearbutton" aria-label="Очистить" title="Очистить" hidden><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div>
+    <div id="error" class="error" role="status" hidden></div>
+  </div>
+  <div id="result" hidden>
+    <div class="current-section">
+      <div class="section-heading"><span data-ru="Текущий код" data-en="Current code">Текущий код</span><span id="seconds"></span></div>
+      <div class="current"><output id="code" aria-label="Current code"></output><button id="copy" type="button" disabled>Копировать</button></div>
+      <progress id="timer" max="30" value="30" aria-label="Time remaining"></progress>
+      <p id="status" role="status" hidden></p>
+    </div>
+    <div class="next-section"><span data-ru="Следующий код" data-en="Next code">Следующий код</span><output id="next" aria-label="Next code"></output></div>
+  </div>
+</section>
+</main>
+<script defer src="./totp.js"></script><script defer src="./app.js"></script><script defer src="./ambient.js"></script>
+</body></html>
