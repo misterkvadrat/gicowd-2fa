@@ -1,0 +1,4 @@
+/* RFC 4226/6238. No network or storage. */
+function decodeBase32(value){const s=value.toUpperCase().replace(/\s/g,'').replace(/=+$/,'');if(!s||!/^[A-Z2-7]+$/.test(s)||![0,2,4,5,7].includes(s.length%8))throw Error('base32');let acc=0,bits=0,out=[];for(const c of s){acc=(acc<<5)|'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567'.indexOf(c);bits+=5;if(bits>=8){bits-=8;out.push((acc>>bits)&255);acc&=(1<<bits)-1}}if(!out.length||acc!==0)throw Error('base32');return Uint8Array.from(out)}
+async function totp(key,seconds,digits=6){const msg=new Uint8Array(8);new DataView(msg.buffer).setBigUint64(0,BigInt(Math.floor(seconds/30)));const sig=new Uint8Array(await crypto.subtle.sign('HMAC',key,msg));const offset=sig[sig.length-1]&15;const n=new DataView(sig.buffer).getUint32(offset)&0x7fffffff;return String(n%10**digits).padStart(digits,'0')}
+async function importSecret(secret){return crypto.subtle.importKey('raw',decodeBase32(secret),{name:'HMAC',hash:'SHA-1'},false,['sign'])}
