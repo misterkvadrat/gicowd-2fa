@@ -40,3 +40,14 @@ body:has(> .support-footer){grid-template-rows:auto minmax(0,1fr) auto}.support-
 .glow{background:radial-gradient(ellipse at 48.6% 47.3%,var(--glow) 0%,transparent 31.4%),radial-gradient(ellipse at 58.2% 54.8%,var(--glow2) 0%,transparent 32%)}
 .ambient{pointer-events:none}
 .hub > .support-footer{flex:none;border-top:1px solid var(--line);min-height:38px;padding:5px 12px;background:transparent}
+
+/* v6: independent breadcrumb links, sized to their own labels. */
+header{gap:12px}
+header .textbutton{flex:none}
+.breadcrumbs{display:flex;flex:0 1 auto;flex-wrap:wrap;align-items:center;gap:0 5px;min-width:0;font-size:18px;line-height:1.35}
+.breadcrumbs a{display:inline-flex;align-items:center;flex:none;width:auto;max-width:100%;padding-block:7px;color:var(--ink);font-size:inherit;text-decoration:none;white-space:nowrap}
+.breadcrumbs .brand{font-weight:750;letter-spacing:-.055em}
+.breadcrumbs .crumb-link,.breadcrumbs .crumb-separator{font-weight:400;letter-spacing:-.025em;color:var(--ink)}
+.breadcrumbs a:hover{text-decoration:underline;text-underline-offset:4px}
+.breadcrumbs .crumb-separator{flex:none;user-select:none}
+@media(max-width:360px){.breadcrumbs{font-size:16px;column-gap:4px}}
